@@ -46,7 +46,12 @@ export function useAuth() {
   }
 
   const redirectToDashboard = () => {
-    const path = isCounselor.value ? '/admin' : '/dashboard'
+    let path = '/'
+    if (currentUser.value?.role === 'admin') {
+      path = '/admin-dashboard'
+    } else if (isCounselor.value) {
+      path = '/admin'
+    }
     router.push(path)
   }
 

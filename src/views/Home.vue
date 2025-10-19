@@ -6,10 +6,10 @@
         <h1 class="display-4 mb-4">Youth Mental Health Support Platform</h1>
         <p class="lead mb-4">A safe space for youth to access mental health support, counseling services, and resource sharing</p>
         <div class="d-flex justify-content-center gap-3">
-          <router-link to="/community" class="btn btn-primary btn-lg">
+          <router-link to="/mental-health" class="btn btn-primary btn-lg">
             Start Your Mental Health Journey
           </router-link>
-          <router-link to="/dashboard" class="btn btn-outline-light btn-lg">
+          <router-link to="/mental-health" class="btn btn-outline-light btn-lg">
             Go to Personal Center
           </router-link>
         </div>
@@ -26,7 +26,7 @@
         
         <div class="col-md-4 mb-4">
           <div class="service-card text-center">
-            <div class="service-icon">🧠</div>
+            <div class="service-icon purple-bubble">🧠</div>
             <h4>Mental Health Assessment</h4>
             <p>Professional psychological assessment tools to help you understand your mental health status and provide personalized recommendations.</p>
           </div>
@@ -34,7 +34,7 @@
         
         <div class="col-md-4 mb-4">
           <div class="service-card text-center">
-            <div class="service-icon">💬</div>
+            <div class="service-icon purple-bubble">💬</div>
             <h4>Online Counseling</h4>
             <p>Connect with professional counselors for one-on-one sessions, group therapy, and mental health support in a safe, confidential environment.</p>
           </div>
@@ -42,7 +42,7 @@
         
         <div class="col-md-4 mb-4">
           <div class="service-card text-center">
-            <div class="service-icon">📚</div>
+            <div class="service-icon purple-docs">📚</div>
             <h4>Mental Health Resources</h4>
             <p>Access a comprehensive library of mental health articles, self-help tools, and educational resources designed specifically for youth.</p>
           </div>

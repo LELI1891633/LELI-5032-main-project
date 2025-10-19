@@ -1,227 +1,175 @@
 <template>
   <div class="login-container">
-    <div class="row justify-content-center">
-      <div class="col-12 col-md-8 col-lg-6 col-xl-5">
-        <div class="card shadow">
-          <div class="card-header text-center bg-gradient-primary text-white">
-            <h4 class="mb-0">Welcome Back</h4>
-            <p class="mb-0 small">Start your mental health journey</p>
+    <div class="login-card">
+      <div class="card-header">
+        <h2 class="app-title">Youth Mental Health</h2>
+        <p class="subtitle">Please sign in to continue</p>
+      </div>
+      
+      <div class="card-body">
+        <form @submit.prevent="handleLogin">
+          <!-- Email Field -->
+          <div class="form-group">
+            <label for="email" class="form-label">Email</label>
+            <input
+              type="email"
+              class="form-control"
+              id="email"
+              v-model="form.email"
+              placeholder="Enter email"
+              required
+            />
           </div>
-          <div class="card-body p-4">
-            <div class="mb-3">
-              <small class="text-muted">
-                <span class="text-danger">*</span> indicates required fields
-              </small>
-            </div>
-            <form @submit.prevent="handleLogin" novalidate>
-              <!-- Email Field -->
-              <div class="mb-4">
-                <label for="email" class="form-label">Email Address <span class="text-danger">*</span></label>
-                <input
-                  type="email"
-                  class="form-control"
-                  :class="{ 'is-invalid': errors.email, 'is-valid': !errors.email && form.email }"
-                  id="email"
-                  v-model="form.email"
-                  @blur="validateEmail"
-                  @input="clearError('email')"
-                  placeholder="Enter your email"
-                  required
-                />
-                <div v-if="errors.email" class="invalid-feedback">
-                  {{ errors.email }}
-                </div>
-              </div>
 
-              <!-- Password Field -->
-              <div class="mb-4">
-                <label for="password" class="form-label">Password <span class="text-danger">*</span></label>
-                <input
-                  type="password"
-                  class="form-control"
-                  :class="{ 'is-invalid': errors.password, 'is-valid': !errors.password && form.password }"
-                  id="password"
-                  v-model="form.password"
-                  @blur="validatePassword"
-                  @input="clearError('password')"
-                  placeholder="Enter your password"
-                  required
-                />
-                <div v-if="errors.password" class="invalid-feedback">
-                  {{ errors.password }}
-                </div>
-              </div>
-
-              <!-- Remember Me -->
-              <div class="mb-3 form-check">
-                <input
-                  type="checkbox"
-                  class="form-check-input"
-                  id="rememberMe"
-                  v-model="form.rememberMe"
-                />
-                <label class="form-check-label" for="rememberMe">
-                  Remember me
-                </label>
-              </div>
-
-              <!-- Submit Button -->
-              <div class="d-grid mb-3">
-                <button
-                  type="submit"
-                  class="btn btn-primary"
-                  :disabled="isLoading || !isFormValid"
-                >
-                  <span v-if="isLoading" class="spinner-border spinner-border-sm me-2"></span>
-                  {{ isLoading ? 'Signing In...' : 'Sign In' }}
-                </button>
-              </div>
-
-              <!-- Error Message -->
-              <div v-if="loginError" class="alert alert-danger">
-                {{ loginError }}
-              </div>
-            </form>
-
-            <hr class="my-3" />
-
-            <div class="text-center mb-3">
-              <p class="mb-0">Don't have an account?</p>
-              <router-link to="/register" class="btn btn-outline-primary btn-sm">
-                Create Account
-              </router-link>
-            </div>
-
-            <!-- Demo Credentials and Tips Row -->
-            <div class="row">
-              <div class="col-md-6">
-                <div class="demo-credentials">
-                  <h6 class="text-muted mb-2">Demo Credentials:</h6>
-                  <div class="small text-muted">
-                    <div class="mb-1">
-                      <strong>Counselor:</strong> counselor@example.com / counselor123
-                    </div>
-                    <div>
-                      <strong>Student:</strong> student@example.com / student123
-                    </div>
-                  </div>
-                </div>
-              </div>
-              <div class="col-md-6">
-                <div class="mental-health-tips">
-                  <h6 class="text-success mb-2">💡 Quick Tips</h6>
-                  <ul class="small text-muted mb-0">
-                    <li>Practice deep breathing daily</li>
-                    <li>Maintain regular sleep schedule</li>
-                    <li>Stay connected with others</li>
-                  </ul>
-                </div>
-              </div>
-            </div>
+          <!-- Password Field -->
+          <div class="form-group">
+            <label for="password" class="form-label">Password</label>
+            <input
+              type="password"
+              class="form-control"
+              id="password"
+              v-model="form.password"
+              placeholder="Enter password"
+              required
+            />
           </div>
+
+          <!-- Sign In Button -->
+          <button type="submit" class="btn-signin" :disabled="isLoading">
+            {{ isLoading ? 'Signing In...' : 'Sign In' }}
+          </button>
+
+          <!-- Error Message -->
+          <div v-if="loginError" class="error-message">
+            {{ loginError }}
+          </div>
+        </form>
+
+        <!-- Google Login -->
+        <div class="social-login">
+          <button @click="handleGoogleLogin" class="btn-google" :disabled="isLoading">
+            <i class="fab fa-google me-2"></i>
+            Continue with Google
+          </button>
         </div>
+
+               <!-- Register Link -->
+               <div class="register-link">
+                 <p>Don't have an account? <router-link to="/register">Create Account</router-link></p>
+               </div>
+      </div>
+      
+      <div class="card-footer">
+        <p class="disclaimer">Access is restricted to authorized users.</p>
       </div>
     </div>
   </div>
 </template>
 
 <script>
-import { ref, computed, reactive } from 'vue'
+import { ref, reactive } from 'vue'
 import { useStore } from 'vuex'
 import { useRouter } from 'vue-router'
-import { validateEmail, preventXSS } from '@/utils/security'
+import FirebaseAuthService from '@/firebase/authService'
 
 export default {
   name: 'Login',
   setup() {
     const store = useStore()
     const router = useRouter()
-
+    
     const isLoading = ref(false)
     const loginError = ref('')
-
+    
     const form = reactive({
-      email: '',
-      password: '',
-      rememberMe: false
-    })
-
-    const errors = reactive({
       email: '',
       password: ''
     })
 
-    // Form validation functions
-    const validateEmailField = () => {
-      if (!form.email) {
-        errors.email = 'Email is required'
-      } else if (!validateEmail(form.email)) {
-        errors.email = 'Please enter a valid email address'
-      } else {
-        errors.email = ''
-      }
-    }
-
-    const validatePassword = () => {
-      if (!form.password) {
-        errors.password = 'Password is required'
-      } else if (form.password.length < 8) {
-        errors.password = 'Password must be at least 8 characters long'
-      } else {
-        errors.password = ''
-      }
-    }
-
-    const clearError = (field) => {
-      errors[field] = ''
-      loginError.value = ''
-    }
-
-    // XSS Protection: Sanitize input
-    const sanitizeInput = (input) => {
-      if (typeof input !== 'string') return input
-      return input
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;')
-        .replace(/'/g, '&#x27;')
-        .replace(/\//g, '&#x2F;')
-    }
-
-    const isFormValid = computed(() => {
-      return form.email && form.password && !errors.email && !errors.password
-    })
-
     const handleLogin = async () => {
-      // Validate all fields
-      validateEmailField()
-      validatePassword()
-
-      if (!isFormValid.value) {
-        return
+      isLoading.value = true
+      loginError.value = ''
+      
+      try {
+        // Try Firebase authentication first
+        const result = await FirebaseAuthService.signInWithEmail(form.email, form.password)
+        
+        if (result.success) {
+          const user = result.user
+          const userData = {
+            id: user.uid,
+            email: user.email,
+            name: user.displayName || user.email.split('@')[0],
+            role: result.isAdmin ? 'admin' : 'user',
+            avatar: user.photoURL || null
+          }
+          
+          store.commit('SET_USER', userData)
+          
+          // Save to sessionStorage for persistence across page refreshes
+          sessionStorage.setItem('user', JSON.stringify(userData))
+          
+          // Redirect based on user role
+          if (result.isAdmin) {
+            router.push('/admin-dashboard')
+          } else {
+            router.push('/')
+          }
+        } else {
+          // Fallback to local authentication
+          const localResult = await store.dispatch('login', {
+            email: form.email,
+            password: form.password
+          })
+          
+          if (localResult.success) {
+            router.push('/')
+          } else {
+            loginError.value = 'Account or password error, please try again.'
+          }
+        }
+      } catch (error) {
+        console.error('Login error:', error)
+        loginError.value = 'Account or password error, please try again.'
+      } finally {
+        isLoading.value = false
       }
+    }
 
+    const handleGoogleLogin = async () => {
       isLoading.value = true
       loginError.value = ''
 
       try {
-        // Sanitize inputs before sending to store
-        const sanitizedCredentials = {
-          email: preventXSS(form.email.trim().toLowerCase()),
-          password: form.password // Don't sanitize password
-        }
-
-        await store.dispatch('login', sanitizedCredentials)
+        const result = await FirebaseAuthService.signInWithGoogle()
         
-        // Redirect based on user role
-        const user = store.getters.currentUser
-        if (user.role === 'counselor') {
-          router.push('/admin')
+        if (result.success) {
+          const user = result.user
+          const userData = {
+            id: user.uid,
+            email: user.email,
+            name: user.displayName || user.email.split('@')[0],
+            role: result.isAdmin ? 'admin' : 'user',
+            avatar: user.photoURL || null
+          }
+          
+          store.commit('SET_USER', userData)
+          
+          // Save to sessionStorage for persistence across page refreshes
+          sessionStorage.setItem('user', JSON.stringify(userData))
+          
+          // Redirect based on user role
+          if (result.isAdmin) {
+            router.push('/admin-dashboard')
+          } else {
+            router.push('/')
+          }
         } else {
-          router.push('/dashboard')
+          loginError.value = 'Account or password error, please try again.'
         }
       } catch (error) {
-        loginError.value = error.message || 'Login failed. Please check your credentials and try again.'
+        console.error('Google login error:', error)
+        loginError.value = 'Account or password error, please try again.'
       } finally {
         isLoading.value = false
       }
@@ -229,14 +177,10 @@ export default {
 
     return {
       form,
-      errors,
       isLoading,
       loginError,
-      isFormValid,
-      validateEmail: validateEmailField,
-      validatePassword,
-      clearError,
-      handleLogin
+      handleLogin,
+      handleGoogleLogin
     }
   }
 }
@@ -247,89 +191,174 @@ export default {
   min-height: 100vh;
   display: flex;
   align-items: center;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  justify-content: center;
+  background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+  padding: 20px;
 }
 
-.card {
-  border: none;
-  border-radius: 15px;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+.login-card {
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+  width: 100%;
+  max-width: 400px;
+  overflow: hidden;
 }
 
 .card-header {
-  border-radius: 15px 15px 0 0 !important;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  text-align: center;
+  padding: 2rem 2rem 1rem;
+  background: white;
 }
 
-.form-control:focus {
-  border-color: #667eea;
-  box-shadow: 0 0 0 0.2rem rgba(102, 126, 234, 0.25);
+.app-title {
+  color: #ff6b6b;
+  font-size: 2rem;
+  font-weight: bold;
+  margin: 0 0 0.5rem 0;
 }
 
-.btn-primary {
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-  border: none;
-  border-radius: 10px;
-  padding: 12px;
+.subtitle {
+  color: #666;
+  font-size: 0.9rem;
+  margin: 0;
+}
+
+.card-body {
+  padding: 0 2rem 1rem;
+}
+
+.form-group {
+  margin-bottom: 1.5rem;
+}
+
+.form-label {
+  display: block;
+  margin-bottom: 0.5rem;
+  color: #333;
   font-weight: 500;
 }
 
-.btn-primary:hover {
-  background: linear-gradient(135deg, #5a6fd8 0%, #6a4190 100%);
-  transform: translateY(-1px);
-  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
-}
-
-.btn:disabled {
-  cursor: not-allowed;
-  opacity: 0.6;
-}
-
-.form-check-input:checked {
-  background-color: #667eea;
-  border-color: #667eea;
-}
-
-.demo-credentials {
-  background: #f8f9fa;
+.form-control {
+  width: 100%;
   padding: 0.75rem;
+  border: 1px solid #ddd;
   border-radius: 8px;
+  font-size: 1rem;
+  transition: border-color 0.3s ease;
+}
+
+.form-control:focus {
+  outline: none;
+  border-color: #ff6b6b;
+  box-shadow: 0 0 0 3px rgba(255, 107, 107, 0.1);
+}
+
+.btn-signin {
+  width: 100%;
+  padding: 0.75rem;
+  background: #007bff;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
   margin-bottom: 1rem;
 }
 
-.mental-health-tips {
-  background: rgba(40, 167, 69, 0.1);
+.btn-signin:hover:not(:disabled) {
+  background: #0056b3;
+}
+
+.btn-signin:disabled {
+  background: #ccc;
+  cursor: not-allowed;
+}
+
+.social-login {
+  margin-bottom: 1rem;
+}
+
+.btn-google {
+  width: 100%;
+  padding: 0.75rem;
+  background: white;
+  color: #333;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.btn-google:hover:not(:disabled) {
+  background: #f8f9fa;
+  border-color: #ccc;
+}
+
+.btn-google:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.register-link {
+  text-align: center;
+  margin-bottom: 1rem;
+}
+
+.register-link p {
+  margin: 0;
+  color: #666;
+  font-size: 0.9rem;
+}
+
+.register-link a {
+  color: #007bff;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.register-link a:hover {
+  text-decoration: underline;
+}
+
+.card-footer {
+  padding: 1rem 2rem 2rem;
+  text-align: center;
+}
+
+.disclaimer {
+  margin: 0;
+  color: #999;
+  font-size: 0.8rem;
+}
+
+.error-message {
+  background: #f8d7da;
+  color: #721c24;
   padding: 0.75rem;
   border-radius: 8px;
-  border-left: 3px solid #28a745;
+  margin-bottom: 1rem;
+  font-size: 0.9rem;
 }
 
-.mental-health-tips ul {
-  list-style: none;
-  padding-left: 0;
-  margin-bottom: 0;
-}
-
-.mental-health-tips li {
-  margin-bottom: 0.25rem;
-}
-
-.mental-health-tips li:last-child {
-  margin-bottom: 0;
-}
-
-@media (max-width: 768px) {
+/* Responsive design */
+@media (max-width: 480px) {
   .login-container {
-    padding: 1rem;
+    padding: 10px;
   }
   
-  .card {
-    margin: 0;
+  .login-card {
+    max-width: 100%;
   }
   
-  .demo-credentials,
-  .mental-health-tips {
-    margin-bottom: 1rem;
+  .card-header,
+  .card-body,
+  .card-footer {
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
   }
 }
 </style>

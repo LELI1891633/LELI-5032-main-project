@@ -206,7 +206,8 @@ export default createStore({
       if (!user) throw new Error('Invalid email or password')
       const { passwordHash, ...userWithoutPassword } = user
       commit('SET_USER', userWithoutPassword)
-      localStorage.setItem('user', JSON.stringify(userWithoutPassword))
+      // Save to sessionStorage, only valid for current session
+      sessionStorage.setItem('user', JSON.stringify(userWithoutPassword))
       return userWithoutPassword
     },
 
@@ -227,20 +228,43 @@ export default createStore({
       mockUsers.push(newUser)
       const { passwordHash: _omit, ...userWithoutPassword } = newUser
       commit('SET_USER', userWithoutPassword)
-      localStorage.setItem('user', JSON.stringify(userWithoutPassword))
+      // Save to sessionStorage, only valid for current session
+      sessionStorage.setItem('user', JSON.stringify(userWithoutPassword))
       return userWithoutPassword
     },
     
     logout({ commit }) {
       commit('SET_USER', null)
-      localStorage.removeItem('user')
+      // Clear user data from sessionStorage
+      sessionStorage.removeItem('user')
     },
     
     initializeAuth({ commit }) {
-      const user = localStorage.getItem('user')
-      if (user) {
-        commit('SET_USER', JSON.parse(user))
-      }
+      return new Promise((resolve, reject) => {
+        try {
+          console.log('Initializing auth...')
+          const user = sessionStorage.getItem('user')
+          console.log('SessionStorage user data:', user)
+          
+          if (user) {
+            const userData = JSON.parse(user)
+            console.log('Parsed user data:', userData)
+            commit('SET_USER', userData)
+            console.log('Auth state restored from sessionStorage:', userData.name)
+            console.log('Current auth state after restore:', { 
+              user: userData, 
+              isAuthenticated: !!userData 
+            })
+          } else {
+            console.log('No user data found in sessionStorage')
+          }
+          resolve()
+        } catch (error) {
+          console.error('Auth initialization error:', error)
+          sessionStorage.removeItem('user')
+          reject(error)
+        }
+      })
     },
     
     bookSession({ commit }, sessionData) {

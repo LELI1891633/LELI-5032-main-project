@@ -1,474 +1,255 @@
 <template>
   <div class="register-container">
-    <div class="row justify-content-center">
-      <div class="col-12 col-md-10 col-lg-8 col-xl-6">
-        <div class="card shadow">
-          <div class="card-header text-center bg-gradient-success text-white">
-            <h4 class="mb-0">Join Mental Health Community</h4>
-            <p class="mb-0 small">Start your mental health growth journey</p>
+    <div class="register-card">
+      <div class="card-header">
+        <h2 class="app-title">Youth Mental Health</h2>
+        <p class="subtitle">Create your account</p>
+      </div>
+      
+      <div class="card-body">
+        <form @submit.prevent="handleRegister">
+          <!-- Name Field -->
+          <div class="form-group">
+            <label for="name" class="form-label">Full Name</label>
+            <input
+              type="text"
+              class="form-control"
+              id="name"
+              v-model="form.name"
+              placeholder="Enter your full name"
+              required
+            />
           </div>
-          <div class="card-body p-4">
-            <div class="mb-3">
+
+          <!-- Email Field -->
+          <div class="form-group">
+            <label for="email" class="form-label">Email</label>
+            <input
+              type="email"
+              class="form-control"
+              id="email"
+              v-model="form.email"
+              placeholder="Enter email"
+              required
+            />
+          </div>
+
+          <!-- Password Field -->
+          <div class="form-group">
+            <label for="password" class="form-label">Password</label>
+            <input
+              type="password"
+              class="form-control"
+              id="password"
+              v-model="form.password"
+              placeholder="Enter password"
+              required
+            />
+            <div class="password-requirements">
               <small class="text-muted">
-                <span class="text-danger">*</span> indicates required fields
+                Password must be at least 6 characters and contain both uppercase and lowercase letters
               </small>
             </div>
-            <form @submit.prevent="handleRegister" novalidate>
-              <!-- Name Field -->
-              <div class="mb-4">
-                <label for="name" class="form-label">Full Name <span class="text-danger">*</span></label>
-                <input
-                  type="text"
-                  class="form-control"
-                  :class="{ 'is-invalid': errors.name, 'is-valid': !errors.name && form.name }"
-                  id="name"
-                  v-model="form.name"
-                  @blur="validateName"
-                  @input="clearError('name')"
-                  placeholder="Enter your full name"
-                  required
-                />
-                <div v-if="errors.name" class="invalid-feedback">
-                  {{ errors.name }}
-                </div>
-              </div>
-
-              <!-- Email Field -->
-              <div class="mb-4">
-                <label for="email" class="form-label">Email Address <span class="text-danger">*</span></label>
-                <input
-                  type="email"
-                  class="form-control"
-                  :class="{ 'is-invalid': errors.email, 'is-valid': !errors.email && form.email }"
-                  id="email"
-                  v-model="form.email"
-                  @blur="validateEmail"
-                  @input="clearError('email')"
-                  placeholder="Enter your email"
-                  required
-                />
-                <div v-if="errors.email" class="invalid-feedback">
-                  {{ errors.email }}
-                </div>
-              </div>
-
-              <!-- Age Field -->
-              <div class="mb-4">
-                <label for="age" class="form-label">Age <span class="text-danger">*</span></label>
-                <input
-                  type="number"
-                  class="form-control"
-                  :class="{ 'is-invalid': errors.age, 'is-valid': !errors.age && form.age }"
-                  id="age"
-                  v-model="form.age"
-                  @blur="validateAge"
-                  @input="clearError('age')"
-                  placeholder="Enter your age"
-                  min="13"
-                  max="25"
-                  required
-                />
-                <div v-if="errors.age" class="invalid-feedback">
-                  {{ errors.age }}
-                </div>
-                <div class="form-text">
-                  This platform is designed for youth aged 13-25
-                </div>
-              </div>
-
-              <!-- Password Field -->
-              <div class="mb-4">
-                <label for="password" class="form-label">Password <span class="text-danger">*</span></label>
-                <input
-                  type="password"
-                  class="form-control"
-                  :class="{ 'is-invalid': errors.password, 'is-valid': !errors.password && form.password }"
-                  id="password"
-                  v-model="form.password"
-                  @blur="validatePassword"
-                  @input="clearError('password')"
-                  placeholder="Set your password"
-                  required
-                />
-                <div v-if="errors.password" class="invalid-feedback">
-                  {{ errors.password }}
-                </div>
-                <div class="form-text">
-                  Password must be at least 8 characters with uppercase, lowercase, and numbers
-                </div>
-              </div>
-
-              <!-- Confirm Password Field -->
-              <div class="mb-4">
-                <label for="confirmPassword" class="form-label">Confirm Password <span class="text-danger">*</span></label>
-                <input
-                  type="password"
-                  class="form-control"
-                  :class="{ 'is-invalid': errors.confirmPassword, 'is-valid': !errors.confirmPassword && form.confirmPassword }"
-                  id="confirmPassword"
-                  v-model="form.confirmPassword"
-                  @blur="validateConfirmPassword"
-                  @input="clearError('confirmPassword')"
-                  placeholder="Confirm your password"
-                  required
-                />
-                <div v-if="errors.confirmPassword" class="invalid-feedback">
-                  {{ errors.confirmPassword }}
-                </div>
-              </div>
-
-              <!-- User Type Selection -->
-              <div class="mb-4">
-                <label class="form-label">User Type <span class="text-danger">*</span></label>
-                <div class="form-check">
-                  <input
-                    class="form-check-input"
-                    type="radio"
-                    id="student"
-                    v-model="form.userType"
-                    value="student"
-                    @change="clearError('userType')"
-                  />
-                  <label class="form-check-label" for="student">
-                    Student - Seeking mental health support
-                  </label>
-                </div>
-                <div class="form-check">
-                  <input
-                    class="form-check-input"
-                    type="radio"
-                    id="counselor"
-                    v-model="form.userType"
-                    value="counselor"
-                    @change="clearError('userType')"
-                  />
-                  <label class="form-check-label" for="counselor">
-                    Counselor - Providing professional services
-                  </label>
-                </div>
-                <div v-if="errors.userType" class="invalid-feedback d-block">
-                  {{ errors.userType }}
-                </div>
-              </div>
-
-              <!-- Privacy Policy -->
-              <div class="mb-4">
-                <div class="form-check">
-                  <input
-                    class="form-check-input"
-                    :class="{ 'is-invalid': errors.privacy }"
-                    type="checkbox"
-                    id="privacy"
-                    v-model="form.privacy"
-                    @change="clearError('privacy')"
-                    required
-                  />
-                  <label class="form-check-label" for="privacy">
-                    I have read and agree to the <a href="#" @click.prevent="showPrivacy">Privacy Policy</a> and <a href="#" @click.prevent="showTerms">Terms of Service</a> <span class="text-danger">*</span>
-                  </label>
-                  <div v-if="errors.privacy" class="invalid-feedback">
-                    {{ errors.privacy }}
-                  </div>
-                </div>
-              </div>
-
-              <!-- Submit Button -->
-              <div class="d-grid">
-                <button
-                  type="submit"
-                  class="btn btn-success"
-                  :disabled="isLoading || !isFormValid"
-                >
-                  <span v-if="isLoading" class="spinner-border spinner-border-sm me-2"></span>
-                  {{ isLoading ? 'Creating Account...' : 'Create Account' }}
-                </button>
-              </div>
-
-              <!-- Error Message -->
-              <div v-if="registerError" class="alert alert-danger mt-3">
-                {{ registerError }}
-              </div>
-            </form>
-
-            <hr class="my-4" />
-
-            <div class="text-center">
-              <p class="mb-0">Already have an account?</p>
-              <router-link to="/login" class="btn btn-outline-primary">
-                Sign In Now
-              </router-link>
-            </div>
-
-            <!-- Why Choose Us -->
-            <div class="mt-4 p-3 bg-success bg-opacity-10 rounded">
-              <h6 class="text-success">🌟 Why Choose Us?</h6>
-              <ul class="small text-muted mb-0">
-                <li>Professional team of mental health counselors</li>
-                <li>Safe and confidential privacy protection</li>
-                <li>Personalized mental health support</li>
-                <li>24/7 online service support</li>
-              </ul>
-            </div>
           </div>
+
+          <!-- Confirm Password Field -->
+          <div class="form-group">
+            <label for="confirmPassword" class="form-label">Confirm Password</label>
+            <input
+              type="password"
+              class="form-control"
+              id="confirmPassword"
+              v-model="form.confirmPassword"
+              placeholder="Confirm password"
+              required
+            />
+          </div>
+
+          <!-- Sign Up Button -->
+          <button type="submit" class="btn-signup" :disabled="isLoading">
+            {{ isLoading ? 'Creating Account...' : 'Create Account' }}
+          </button>
+
+          <!-- Error Message -->
+          <div v-if="registerError" class="error-message">
+            {{ registerError }}
+          </div>
+
+          <!-- Success Message -->
+          <div v-if="registerSuccess" class="success-message">
+            {{ registerSuccess }}
+          </div>
+        </form>
+
+        <!-- Google Register -->
+        <div class="social-login">
+          <button @click="handleGoogleRegister" class="btn-google" :disabled="isLoading">
+            <i class="fab fa-google me-2"></i>
+            Continue with Google
+          </button>
+        </div>
+
+        <!-- Login Link -->
+        <div class="login-link">
+          <p>Already have an account? <router-link to="/login">Sign In</router-link></p>
         </div>
       </div>
-    </div>
-
-    <!-- Privacy Policy Modal -->
-    <div class="modal fade" id="privacyModal" tabindex="-1">
-      <div class="modal-dialog modal-lg">
-        <div class="modal-content">
-          <div class="modal-header">
-            <h5 class="modal-title">Privacy Policy</h5>
-            <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
-          </div>
-          <div class="modal-body">
-            <h6>1. Information Collection</h6>
-            <p>We only collect necessary personal information for providing mental health services.</p>
-            
-            <h6>2. Information Protection</h6>
-            <p>All personal information is encrypted and your privacy is strictly protected.</p>
-            
-            <h6>3. Information Usage</h6>
-            <p>Your information is only used for providing mental health services and will not be used for other commercial purposes.</p>
-            
-            <h6>4. Information Sharing</h6>
-            <p>We will not share your personal information with third parties unless required by law.</p>
-          </div>
-          <div class="modal-footer">
-            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- Terms of Service Modal -->
-    <div class="modal fade" id="termsModal" tabindex="-1">
-      <div class="modal-dialog modal-lg">
-        <div class="modal-content">
-          <div class="modal-header">
-            <h5 class="modal-title">Terms of Service</h5>
-            <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
-          </div>
-          <div class="modal-body">
-            <h6>1. Service Content</h6>
-            <p>We provide professional mental health assessment, counseling, and educational services.</p>
-            
-            <h6>2. User Responsibilities</h6>
-            <p>Users should provide accurate information and comply with platform usage guidelines.</p>
-            
-            <h6>3. Service Limitations</h6>
-            <p>This platform does not provide emergency mental health crisis intervention. Please call relevant hotlines for emergencies.</p>
-            
-            <h6>4. Disclaimer</h6>
-            <p>Platform services cannot replace professional medical diagnosis and treatment.</p>
-          </div>
-          <div class="modal-footer">
-            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
-          </div>
-        </div>
+      
+      <div class="card-footer">
+        <p class="disclaimer">Access is restricted to authorized users.</p>
       </div>
     </div>
   </div>
 </template>
 
 <script>
-import { ref, computed, reactive, onMounted } from 'vue'
+import { ref, reactive } from 'vue'
 import { useStore } from 'vuex'
 import { useRouter } from 'vue-router'
-import { validateEmail, validatePassword, preventXSS } from '@/utils/security'
+import FirebaseAuthService from '@/firebase/authService'
 
 export default {
   name: 'Register',
   setup() {
     const store = useStore()
     const router = useRouter()
-
+    
     const isLoading = ref(false)
     const registerError = ref('')
-
+    const registerSuccess = ref('')
+    
     const form = reactive({
       name: '',
       email: '',
-      age: '',
       password: '',
-      confirmPassword: '',
-      userType: '',
-      privacy: false
+      confirmPassword: ''
     })
 
-    const errors = reactive({
-      name: '',
-      email: '',
-      age: '',
-      password: '',
-      confirmPassword: '',
-      userType: '',
-      privacy: ''
-    })
-
-    // Form validation functions
-    const validateName = () => {
-      if (!form.name) {
-        errors.name = 'Name is required'
-      } else if (form.name.length < 2) {
-        errors.name = 'Name must be at least 2 characters long'
-      } else if (!/^[a-zA-Z\s]+$/.test(form.name)) {
-        errors.name = 'Name can only contain letters and spaces'
-      } else {
-        errors.name = ''
+    const validateForm = () => {
+      if (form.password !== form.confirmPassword) {
+        registerError.value = 'Passwords do not match'
+        return false
       }
-    }
-
-    const validateEmailField = () => {
-      if (!form.email) {
-        errors.email = 'Email is required'
-      } else if (!validateEmail(form.email)) {
-        errors.email = 'Please enter a valid email address'
-      } else {
-        errors.email = ''
+      if (form.password.length < 6) {
+        registerError.value = 'Password must be at least 6 characters'
+        return false
       }
-    }
-
-    const validateAge = () => {
-      const age = parseInt(form.age)
-      if (!form.age) {
-        errors.age = 'Age is required'
-      } else if (age < 13 || age > 25) {
-        errors.age = 'Age must be between 13-25 years'
-      } else {
-        errors.age = ''
+      if (!/[a-z]/.test(form.password)) {
+        registerError.value = 'Password must contain at least one lowercase letter'
+        return false
       }
-    }
-
-    const validatePasswordField = () => {
-      if (!form.password) {
-        errors.password = 'Password is required'
-      } else if (!validatePassword(form.password)) {
-        errors.password = 'Password must be at least 8 characters with uppercase, lowercase and numbers'
-      } else {
-        errors.password = ''
+      if (!/[A-Z]/.test(form.password)) {
+        registerError.value = 'Password must contain at least one uppercase letter'
+        return false
       }
-      
-      // Re-validate confirm password
-      if (form.confirmPassword) {
-        validateConfirmPassword()
-      }
-    }
-
-    const validateConfirmPassword = () => {
-      if (!form.confirmPassword) {
-        errors.confirmPassword = 'Please confirm your password'
-      } else if (form.password !== form.confirmPassword) {
-        errors.confirmPassword = 'Passwords do not match'
-      } else {
-        errors.confirmPassword = ''
-      }
-    }
-
-    const clearError = (field) => {
-      errors[field] = ''
-      registerError.value = ''
-    }
-
-    // XSS Protection: Sanitize input
-    const sanitizeInput = (input) => {
-      if (typeof input !== 'string') return input
-      return input
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;')
-        .replace(/'/g, '&#x27;')
-        .replace(/\//g, '&#x2F;')
-    }
-
-    const isFormValid = computed(() => {
-      return form.name && form.email && form.age && form.password && 
-             form.confirmPassword && form.userType && form.privacy && 
-             !errors.name && !errors.email && !errors.age && !errors.password && 
-             !errors.confirmPassword && !errors.userType && !errors.privacy
-    })
-
-    const showPrivacy = () => {
-      const modal = new bootstrap.Modal(document.getElementById('privacyModal'))
-      modal.show()
-    }
-
-    const showTerms = () => {
-      const modal = new bootstrap.Modal(document.getElementById('termsModal'))
-      modal.show()
+      return true
     }
 
     const handleRegister = async () => {
-      // Validate all fields
-      validateName()
-      validateEmailField()
-      validateAge()
-      validatePasswordField()
-      validateConfirmPassword()
+      if (!validateForm()) return
       
-      if (!form.userType) {
-        errors.userType = 'Please select user type'
-      } else {
-        errors.userType = ''
-      }
-
-      if (!form.privacy) {
-        errors.privacy = 'Please agree to the privacy policy and terms of service'
-      } else {
-        errors.privacy = ''
-      }
-
-      if (!isFormValid.value) {
-        return
-      }
-
       isLoading.value = true
       registerError.value = ''
-
+      registerSuccess.value = ''
+      
       try {
-        // Sanitize inputs before sending to store
-        const sanitizedUserData = {
-          name: preventXSS(form.name.trim()),
-          email: preventXSS(form.email.trim().toLowerCase()),
-          age: parseInt(form.age),
-          password: form.password,
-          role: form.userType
+        // Try Firebase registration first
+        const result = await FirebaseAuthService.signUpWithEmail(form.email, form.password, form.name)
+        
+        if (result.success) {
+          const user = result.user
+          const userData = {
+            id: user.uid,
+            email: user.email,
+            name: form.name,
+            role: result.isAdmin ? 'admin' : 'user',
+            avatar: user.photoURL || null
+          }
+          
+          store.commit('SET_USER', userData)
+          
+          // Save to sessionStorage for persistence across page refreshes
+          sessionStorage.setItem('user', JSON.stringify(userData))
+          registerSuccess.value = 'Account created successfully!'
+          
+          setTimeout(() => {
+            // Redirect based on user role
+            if (result.isAdmin) {
+              router.push('/admin-dashboard')
+            } else {
+              router.push('/')
+            }
+          }, 1500)
+        } else {
+          // Fallback to local registration
+          const localResult = await store.dispatch('register', {
+            name: form.name,
+            email: form.email,
+            password: form.password
+          })
+          
+          if (localResult.success) {
+            registerSuccess.value = 'Account created successfully!'
+            setTimeout(() => {
+              router.push('/')
+            }, 1500)
+          } else {
+            registerError.value = localResult.error || 'Registration failed'
+          }
         }
-
-        await store.dispatch('register', sanitizedUserData)
-        router.push('/dashboard')
       } catch (error) {
-        registerError.value = error.message || 'Registration failed. Please try again.'
+        console.error('Registration error:', error)
+        registerError.value = 'Registration failed. Please try again.'
       } finally {
         isLoading.value = false
       }
     }
 
-    onMounted(() => {
-      // Load Bootstrap JS dynamically
-      if (typeof window !== 'undefined' && !window.bootstrap) {
-        const script = document.createElement('script')
-        script.src = 'https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js'
-        document.head.appendChild(script)
+    const handleGoogleRegister = async () => {
+      isLoading.value = true
+      registerError.value = ''
+      registerSuccess.value = ''
+
+      try {
+        const result = await FirebaseAuthService.signInWithGoogle()
+        
+        if (result.success) {
+          const user = result.user
+          const userData = {
+            id: user.uid,
+            email: user.email,
+            name: user.displayName || user.email.split('@')[0],
+            role: 'user',
+            avatar: user.photoURL || null
+          }
+          
+          store.commit('SET_USER', userData)
+          
+          // Save to sessionStorage for persistence across page refreshes
+          sessionStorage.setItem('user', JSON.stringify(userData))
+          registerSuccess.value = 'Account created successfully!'
+          
+          setTimeout(() => {
+            router.push('/')
+          }, 1500)
+        } else {
+          registerError.value = result.error || 'Google registration failed'
+        }
+      } catch (error) {
+        console.error('Google registration error:', error)
+        registerError.value = 'Google registration failed. Please try again.'
+      } finally {
+        isLoading.value = false
       }
-    })
+    }
 
     return {
       form,
-      errors,
       isLoading,
       registerError,
-      isFormValid,
-      validateName,
-      validateEmail: validateEmailField,
-      validateAge,
-      validatePassword: validatePasswordField,
-      validateConfirmPassword,
-      clearError,
-      showPrivacy,
-      showTerms,
-      handleRegister
+      registerSuccess,
+      handleRegister,
+      handleGoogleRegister
     }
   }
 }
@@ -476,53 +257,196 @@ export default {
 
 <style scoped>
 .register-container {
-  min-height: 80vh;
+  min-height: 100vh;
   display: flex;
   align-items: center;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  justify-content: center;
+  background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+  padding: 20px;
 }
 
-.card {
-  border: none;
-  border-radius: 15px;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+.register-card {
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+  width: 100%;
+  max-width: 400px;
+  overflow: hidden;
 }
 
 .card-header {
-  border-radius: 15px 15px 0 0 !important;
-  background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+  text-align: center;
+  padding: 2rem 2rem 1rem;
+  background: white;
 }
 
-.form-control:focus {
-  border-color: #28a745;
-  box-shadow: 0 0 0 0.2rem rgba(40, 167, 69, 0.25);
+.app-title {
+  color: #ff6b6b;
+  font-size: 2rem;
+  font-weight: bold;
+  margin: 0 0 0.5rem 0;
 }
 
-.btn-success {
-  background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
-  border: none;
-  border-radius: 10px;
-  padding: 12px;
+.subtitle {
+  color: #666;
+  font-size: 0.9rem;
+  margin: 0;
+}
+
+.card-body {
+  padding: 0 2rem 1rem;
+}
+
+.form-group {
+  margin-bottom: 1.5rem;
+}
+
+.form-label {
+  display: block;
+  margin-bottom: 0.5rem;
+  color: #333;
   font-weight: 500;
 }
 
-.btn-success:hover {
-  background: linear-gradient(135deg, #218838 0%, #1ea085 100%);
-  transform: translateY(-1px);
-  box-shadow: 0 4px 12px rgba(40, 167, 69, 0.3);
+.form-control {
+  width: 100%;
+  padding: 0.75rem;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  font-size: 1rem;
+  transition: border-color 0.3s ease;
 }
 
-.btn:disabled {
+.form-control:focus {
+  outline: none;
+  border-color: #ff6b6b;
+  box-shadow: 0 0 0 3px rgba(255, 107, 107, 0.1);
+}
+
+.btn-signup {
+  width: 100%;
+  padding: 0.75rem;
+  background: #28a745;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+  margin-bottom: 1rem;
+}
+
+.btn-signup:hover:not(:disabled) {
+  background: #218838;
+}
+
+.btn-signup:disabled {
+  background: #ccc;
   cursor: not-allowed;
+}
+
+.social-login {
+  margin-bottom: 1rem;
+}
+
+.btn-google {
+  width: 100%;
+  padding: 0.75rem;
+  background: white;
+  color: #333;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.btn-google:hover:not(:disabled) {
+  background: #f8f9fa;
+  border-color: #ccc;
+}
+
+.btn-google:disabled {
   opacity: 0.6;
+  cursor: not-allowed;
 }
 
-.form-check-input:checked {
-  background-color: #28a745;
-  border-color: #28a745;
+.login-link {
+  text-align: center;
+  margin-bottom: 1rem;
 }
 
-.bg-gradient-success {
-  background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+.login-link p {
+  margin: 0;
+  color: #666;
+  font-size: 0.9rem;
+}
+
+.login-link a {
+  color: #007bff;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.login-link a:hover {
+  text-decoration: underline;
+}
+
+.card-footer {
+  padding: 1rem 2rem 2rem;
+  text-align: center;
+}
+
+.disclaimer {
+  margin: 0;
+  color: #999;
+  font-size: 0.8rem;
+}
+
+.error-message {
+  background: #f8d7da;
+  color: #721c24;
+  padding: 0.75rem;
+  border-radius: 8px;
+  margin-bottom: 1rem;
+  font-size: 0.9rem;
+}
+
+.success-message {
+  background: #d4edda;
+  color: #155724;
+  padding: 0.75rem;
+  border-radius: 8px;
+  margin-bottom: 1rem;
+  font-size: 0.9rem;
+}
+
+.password-requirements {
+  margin-top: 0.5rem;
+}
+
+.password-requirements small {
+  color: #6c757d;
+  font-size: 0.8rem;
+  line-height: 1.3;
+}
+
+/* Responsive design */
+@media (max-width: 480px) {
+  .register-container {
+    padding: 10px;
+  }
+  
+  .register-card {
+    max-width: 100%;
+  }
+  
+  .card-header,
+  .card-body,
+  .card-footer {
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  }
 }
 </style>

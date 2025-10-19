@@ -34,9 +34,9 @@
                 <i class="fas fa-arrow-left me-2"></i>
                 Go Back
               </button>
-              <router-link to="/dashboard" class="btn btn-primary">
+              <router-link to="/" class="btn btn-primary">
                 <i class="fas fa-home me-2"></i>
-                Go to Dashboard
+                Go to Home
               </router-link>
             </div>
             
@@ -98,7 +98,7 @@ export default {
       if (window.history.length > 1) {
         router.go(-1)
       } else {
-        router.push('/dashboard')
+        router.push('/')
       }
     }
     

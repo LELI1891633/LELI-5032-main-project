@@ -147,26 +147,34 @@ For demonstration and testing purposes, the following accounts are pre-configure
 
 ## Project Structure
 
+For detailed project organization, see [PROJECT_STRUCTURE.md](PROJECT_STRUCTURE.md)
+
+### Quick Overview
 ```
-src/
-├── components/          # Reusable Vue components
-├── composables/         # Composition API utilities
-│   └── useAuth.js      # Authentication and authorization logic
-├── router/             # Vue Router configuration
-│   └── index.js        # Route definitions and guards
-├── store/              # Vuex state management
-│   └── index.js        # Global state and actions
-├── utils/              # Utility functions
-│   └── security.js     # Security validation functions
-├── views/              # Page components
-│   ├── Login.vue       # User login page
-│   ├── Register.vue    # User registration page
-│   ├── Dashboard.vue   # Main dashboard
-│   ├── Admin.vue       # Admin panel (counselor only)
-│   ├── Reviews.vue     # Rating and review system
-│   └── Forbidden.vue   # 403 error page
-└── App.vue             # Root component
+mental-health-app/
+├── 📁 config/                    # Deployment configurations
+├── 📁 docs/                      # Documentation
+│   ├── 📁 deployment/            # Deployment guides
+│   ├── 📁 features/             # Feature documentation
+│   └── 📁 setup/               # Setup guides
+├── 📁 scripts/                   # Build and deployment scripts
+├── 📁 src/                       # Source code
+│   ├── 📁 components/           # Reusable Vue components
+│   ├── 📁 composables/          # Vue 3 composables
+│   ├── 📁 firebase/             # Firebase integration
+│   ├── 📁 services/             # Business logic services
+│   ├── 📁 templates/            # Email templates
+│   ├── 📁 utils/                # Utility functions
+│   └── 📁 views/                # Page components
+├── 📁 .github/workflows/         # CI/CD pipelines
+└── 📄 Configuration files       # Docker, Vite, etc.
 ```
+
+### Key Features
+- **External Authentication**: Firebase integration with Google/GitHub login
+- **Email Functionality**: EmailJS integration for notifications
+- **Interactive Tables**: Advanced data management with CRUD operations
+- **Cloud Deployment**: Multi-platform deployment with CI/CD
 
 ## Contributing
 
