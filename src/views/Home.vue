@@ -6,11 +6,11 @@
         <h1 class="display-4 mb-4">Youth Mental Health Support Platform</h1>
         <p class="lead mb-4">A safe space for youth to access mental health support, counseling services, and resource sharing</p>
         <div class="d-flex justify-content-center gap-3">
-          <router-link to="/mental-health" class="btn btn-primary btn-lg">
-            Start Your Mental Health Journey
+          <router-link to="/community" class="btn btn-primary btn-lg">
+            Explore Community
           </router-link>
-          <router-link to="/mental-health" class="btn btn-outline-light btn-lg">
-            Go to Personal Center
+          <router-link to="/map" class="btn btn-outline-light btn-lg">
+            Find Resources Map
           </router-link>
         </div>
       </div>

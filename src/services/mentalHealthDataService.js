@@ -18,6 +18,17 @@ class MentalHealthDataGenerator {
     this.locations = ['School Library', 'Student Center', 'Online', 'Community Center', 'Park', 'Café', 'Gym']
   }
 
+  // Try load static JSON if available
+  tryLoadJson(relativePath) {
+    try {
+      // Vite will inline JSON imports; fallback to fetch for runtime
+      // eslint-disable-next-line global-require
+      return require(relativePath)
+    } catch (_) {
+      return null
+    }
+  }
+
   // Generate random number between min and max
   randomNumber(min, max) {
     return Math.floor(Math.random() * (max - min + 1)) + min
@@ -30,6 +41,10 @@ class MentalHealthDataGenerator {
 
   // Generate mood check-ins data
   generateMoodCheckins(count = 30) {
+    const staticData = this.tryLoadJson('../data/mood_checkins.json')
+    if (staticData && Array.isArray(staticData) && staticData.length > 0) {
+      return staticData
+    }
     const checkins = []
     const startDate = new Date(Date.now() - 30 * 24 * 60 * 60 * 1000) // 30 days ago
     
@@ -71,6 +86,10 @@ class MentalHealthDataGenerator {
 
   // Generate daily activities data
   generateDailyActivities(count = 50) {
+    const staticData = this.tryLoadJson('../data/daily_activities.json')
+    if (staticData && Array.isArray(staticData) && staticData.length > 0) {
+      return staticData
+    }
     const activities = []
     const startDate = new Date(Date.now() - 30 * 24 * 60 * 60 * 1000)
     
@@ -113,6 +132,10 @@ class MentalHealthDataGenerator {
 
   // Generate helpful resources data
   generateHelpfulResources(count = 20) {
+    const staticData = this.tryLoadJson('../data/helpful_resources.json')
+    if (staticData && Array.isArray(staticData) && staticData.length > 0) {
+      return staticData
+    }
     const resources = []
     const resourceNames = [
       'Crisis Text Line', 'National Suicide Prevention Lifeline', 'Mindfulness App',
@@ -176,6 +199,10 @@ class MentalHealthDataGenerator {
 
   // Generate events data
   generateEvents(count = 15) {
+    const staticData = this.tryLoadJson('../data/events.json')
+    if (staticData && Array.isArray(staticData) && staticData.length > 0) {
+      return staticData
+    }
     const events = []
     const eventTitles = [
       'Stress Management Workshop', 'Mindfulness Meditation Session', 'Peer Support Group',

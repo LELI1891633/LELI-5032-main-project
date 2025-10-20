@@ -5,7 +5,7 @@
       <div class="row mb-4">
         <div class="col-12">
           <h2 class="mb-1">📊 Weekly Mental Health Dashboard</h2>
-          <p class="text-muted">Your mental health statistics powered by Cloud Functions</p>
+<p class="text-muted">Admin-only statistics powered by Cloud Functions</p>
         </div>
       </div>
 

@@ -102,29 +102,8 @@
           </div>
         </div>
 
-        <!-- Comprehensive Export -->
+        <!-- Export History -->
         <div class="col-md-4">
-          <div class="card">
-            <div class="card-header bg-success text-white">
-              <h5 class="mb-0">
-                <i class="fas fa-file-archive me-2"></i>
-                Comprehensive Report
-              </h5>
-            </div>
-            <div class="card-body text-center">
-              <div class="comprehensive-icon mb-3">
-                <i class="fas fa-chart-line text-success"></i>
-              </div>
-              <h6>Complete Data Export</h6>
-              <p class="text-muted small">Export all your data in a comprehensive PDF report</p>
-              <button class="btn btn-success w-100" @click="exportComprehensiveReport" :disabled="isExporting">
-                <i class="fas fa-file-pdf" :class="{ 'fa-spin': isExporting }"></i>
-                Export Complete Report
-              </button>
-            </div>
-          </div>
-
-          <!-- Export History -->
           <div class="card mt-3">
             <div class="card-header bg-info text-white">
               <h5 class="mb-0">

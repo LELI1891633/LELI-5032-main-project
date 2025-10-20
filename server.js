@@ -1,8 +1,52 @@
 import express from 'express';
 import cors from 'cors';
+import { Resend } from 'resend';
+import { config } from 'dotenv';
+import { fileURLToPath } from 'url';
+import { dirname, join } from 'path';
+import fs from 'fs';
+
+// Load environment variables from .env file (robust path + override)
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = dirname(__filename);
+const envPath = join(__dirname, '.env');
+config({ path: envPath, override: true, debug: true });
+
+// Fallback loader: manually parse .env if dotenv injected 0 vars
+try {
+  const currentCount = ['RESEND_API_KEY', 'RESEND_FROM', 'PORT'].filter(k => process.env[k]).length;
+  if (currentCount === 0 && fs.existsSync(envPath)) {
+    const buf = fs.readFileSync(envPath);
+    // Detect UTF-16 LE BOM (common on Windows PowerShell redirection)
+    const isUtf16Le = buf.length >= 2 && buf[0] === 0xFF && buf[1] === 0xFE;
+    const raw = isUtf16Le ? buf.toString('utf16le') : buf.toString('utf8');
+    raw.split(/\r?\n/).forEach(line => {
+      const trimmed = line.trim();
+      if (!trimmed || trimmed.startsWith('#') || !trimmed.includes('=')) return;
+      const idx = trimmed.indexOf('=');
+      const key = trimmed.slice(0, idx).trim();
+      const value = trimmed.slice(idx + 1).trim().replace(/^"|"$/g, '').replace(/^'|'$/g, '');
+      if (key && !process.env[key]) {
+        process.env[key] = value;
+      }
+    });
+  }
+} catch (e) {
+  console.warn('Env fallback loader error:', e?.message);
+}
+
+console.log('🔧 Environment variables loaded:', {
+  ENV_PATH: envPath,
+  RESEND_API_KEY: process.env.RESEND_API_KEY ? 'Set' : 'Not set',
+  RESEND_FROM: process.env.RESEND_FROM || 'Not set',
+  PORT: process.env.PORT || 'Not set'
+});
 
 const app = express();
 const port = process.env.PORT || 3001;
+const resendApiKey = process.env.RESEND_API_KEY;
+const resendFrom = process.env.RESEND_FROM; // e.g. "Your Name <support@yourdomain.com>"
+const resend = resendApiKey ? new Resend(resendApiKey) : null;
 
 // Middleware
 app.use(cors());
@@ -20,6 +64,55 @@ app.get('/api/health', (req, res) => {
     timestamp: new Date().toISOString(),
     port: port
   });
+});
+
+// Email sending via Resend
+app.post('/api/email/send', async (req, res) => {
+  try {
+    console.log('📧 Email send request received:', {
+      resendApiKey: resendApiKey ? 'Set' : 'Not set',
+      resendFrom: resendFrom || 'Not set',
+      bodyKeys: Object.keys(req.body || {})
+    });
+
+    if (!resend) {
+      console.error('❌ RESEND_API_KEY not configured');
+      return res.status(500).json({ success: false, error: 'RESEND_API_KEY not configured' });
+    }
+    if (!resendFrom) {
+      console.error('❌ RESEND_FROM not configured');
+      return res.status(500).json({ success: false, error: 'RESEND_FROM not configured' });
+    }
+
+    const { to, cc = [], subject, html, text, attachments = [], replyTo, priority } = req.body || {};
+
+    if (!to || !subject || (!html && !text)) {
+      return res.status(400).json({ success: false, error: 'Missing required fields: to, subject, html/text' });
+    }
+
+    const normalizedTo = Array.isArray(to) ? to : [to];
+    const normalizedCc = Array.isArray(cc) ? cc : [cc];
+
+    // Attachments removed per request
+
+    const result = await resend.emails.send({
+      from: resendFrom,
+      to: normalizedTo,
+      cc: normalizedCc && normalizedCc.length ? normalizedCc : undefined,
+      subject: `[Mental Health Support] ${subject}`,
+      html: html || undefined,
+      text: text || undefined,
+      reply_to: replyTo || undefined,
+      headers: priority && priority !== 'normal' ? { 'X-Priority': '1' } : undefined,
+      // attachments removed
+    });
+
+    return res.status(200).json({ success: true, data: result });
+  } catch (err) {
+    console.error('Resend send error:', err);
+    const message = err?.message || 'Failed to send email via Resend';
+    return res.status(500).json({ success: false, error: message });
+  }
 });
 
 app.get('/api/books', (req, res) => {

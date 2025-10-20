@@ -85,6 +85,14 @@ export default {
       },
       deep: true
     }
+    ,
+    columns: {
+      handler() {
+        // Rebuild DataTable when columns structure changes
+        this.rebuildDataTable()
+      },
+      deep: true
+    }
   },
   methods: {
     initDataTable() {
@@ -138,6 +146,17 @@ export default {
         this.dataTable.rows.add(this.data)
         this.dataTable.draw()
       }
+    },
+
+    rebuildDataTable() {
+      if (this.dataTable) {
+        this.dataTable.destroy()
+        this.dataTable = null
+      }
+      // Recreate table after DOM updates
+      this.$nextTick(() => {
+        this.initDataTable()
+      })
     },
 
     async exportToCSV() {

@@ -1,145 +1,74 @@
-import { getFunctions, httpsCallable } from 'firebase/functions'
-import { getApp } from 'firebase/app'
-
 class CloudEmailService {
-  constructor() {
-    const app = getApp()
-    this.functions = getFunctions(app)
-  }
 
-  // Send welcome email via Cloud Functions
-  async sendWelcomeEmail(email, name, role) {
+  // Send support email with attachments (for mental health support)
+  async sendSupportEmail(emailData) {
     try {
-      const sendWelcomeEmail = httpsCallable(this.functions, 'sendWelcomeEmail')
-      const result = await sendWelcomeEmail({
-        email: email,
-        name: name,
-        role: role
-      })
-      
-      return {
-        success: true,
-        data: result.data
-      }
-    } catch (error) {
-      console.error('Error sending welcome email:', error)
-      return {
-        success: false,
-        error: error.message
-      }
-    }
-  }
-
-  // Send password reset email via Cloud Functions
-  async sendPasswordResetEmail(email, resetLink) {
-    try {
-      const sendPasswordResetEmail = httpsCallable(this.functions, 'sendPasswordResetEmail')
-      const result = await sendPasswordResetEmail({
-        email: email,
-        resetLink: resetLink
-      })
-      
-      return {
-        success: true,
-        data: result.data
-      }
-    } catch (error) {
-      console.error('Error sending password reset email:', error)
-      return {
-        success: false,
-        error: error.message
-      }
-    }
-  }
-
-  // Send notification email via Cloud Functions
-  async sendNotificationEmail(email, title, message, type = 'general') {
-    try {
-      const sendNotificationEmail = httpsCallable(this.functions, 'sendNotificationEmail')
-      const result = await sendNotificationEmail({
-        email: email,
-        title: title,
-        message: message,
-        type: type
-      })
-      
-      return {
-        success: true,
-        data: result.data
-      }
-    } catch (error) {
-      console.error('Error sending notification email:', error)
-      return {
-        success: false,
-        error: error.message
-      }
-    }
-  }
-
-  // Send bulk emails (for counselors only)
-  async sendBulkEmails(emails, title, message) {
-    try {
-      const sendBulkEmails = httpsCallable(this.functions, 'sendBulkEmails')
-      const result = await sendBulkEmails({
-        emails: emails,
-        title: title,
-        message: message
-      })
-      
-      return {
-        success: true,
-        data: result.data
-      }
-    } catch (error) {
-      console.error('Error sending bulk emails:', error)
-      return {
-        success: false,
-        error: error.message
-      }
-    }
-  }
-
-  // Send custom email with attachments (for email composition)
-  async sendCustomEmail(emailData) {
-    try {
-      const sendEmail = httpsCallable(this.functions, 'sendEmail')
+      console.log('Attempting to send support email with data:', emailData)
       
       // Convert File objects to base64 for transmission
-      const processedAttachments = []
-      if (emailData.attachments && emailData.attachments.length > 0) {
-        for (const file of emailData.attachments) {
-          const base64 = await this.fileToBase64(file)
-          processedAttachments.push({
-            filename: file.name,
-            content: base64,
-            type: file.type,
-            size: file.size
-          })
-        }
-      }
+      // Attachments removed per request
 
-      const result = await sendEmail({
+      const emailPayload = {
         to: emailData.to,
         cc: emailData.cc || [],
         subject: emailData.subject,
         html: emailData.html || emailData.text,
         text: emailData.text || emailData.html,
-        attachments: processedAttachments,
+        attachments: [],
         priority: emailData.priority || 'normal',
         readReceipt: emailData.readReceipt || false
+      }
+
+      console.log('Sending support email via Resend API with payload:', emailPayload)
+      const response = await fetch('/api/email/send', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          to: emailPayload.to,
+          cc: emailPayload.cc,
+          subject: emailPayload.subject,
+          html: emailPayload.html,
+          text: emailPayload.text,
+          attachments: emailPayload.attachments,
+          priority: emailPayload.priority
+        })
       })
+
+      let result
+      const contentType = response.headers.get('content-type') || ''
+      if (contentType.includes('application/json')) {
+        result = await response.json()
+      } else {
+        const text = await response.text()
+        try { result = JSON.parse(text) } catch { result = { success: false, error: text } }
+      }
+
+      if (!response.ok || !result?.success) {
+        const message = result?.error || `Request failed: ${response.status} ${response.statusText}`
+        throw new Error(message)
+      }
+      console.log('Support email sent successfully:', result)
       
       return {
         success: true,
         data: result.data,
-        message: 'Email sent successfully'
+        message: 'Support email sent successfully'
       }
     } catch (error) {
-      console.error('Error sending custom email:', error)
+      console.error('Error sending support email:', error)
+      console.error('Error details:', error)
+      
+      // Provide more specific error messages
+      let errorMessage = 'Failed to send support email'
+      if (String(error.message || '').includes('CSP')) {
+        errorMessage = 'Security policy blocked the request. Please refresh the page.'
+      }
+      
       return {
         success: false,
         error: error.message,
-        message: `Failed to send email: ${error.message}`
+        code: undefined,
+        message: errorMessage
       }
     }
   }

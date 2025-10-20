@@ -8,12 +8,12 @@
     </div>
 
     <!-- Navigation -->
-    <nav v-if="!isAdminPage" class="navbar navbar-expand-lg navbar-light bg-white" id="navigation">
+    <nav v-if="!isAdminPage" class="navbar navbar-expand-lg navbar-dark bg-primary" id="navigation">
       <div class="container">
-        <router-link class="navbar-brand" to="/">
+        <div class="navbar-brand">
           <span class="brand-icon">🧠</span>
           Youth Mental Health
-        </router-link>
+        </div>
         <button 
           v-if="!isAuthPage"
           class="navbar-toggler" 
@@ -32,51 +32,18 @@
             <li class="nav-item">
               <router-link class="nav-link" to="/">Home</router-link>
             </li>
-            <li class="nav-item" v-if="isAuthenticated">
-              <router-link class="nav-link" to="/community">Community</router-link>
-            </li>
-            <li class="nav-item" v-if="isAuthenticated">
-              <router-link class="nav-link" to="/data-tables">Data Tables</router-link>
-            </li>
-            <li class="nav-item" v-if="isAuthenticated">
-              <router-link class="nav-link" to="/mental-health">Mental Health Tracking</router-link>
-            </li>
-            <li class="nav-item" v-if="isAuthenticated">
-              <router-link class="nav-link" to="/dashboard-stats">Cloud Functions Stats</router-link>
-            </li>
-            <li class="nav-item" v-if="isAuthenticated">
-              <router-link class="nav-link" to="/cloud-functions-test">🧪 Test Functions</router-link>
-            </li>
-            <li class="nav-item" v-if="isAuthenticated">
-              <router-link class="nav-link" to="/export">📊 Export Data</router-link>
-            </li>
-            <li class="nav-item" v-if="isAuthenticated">
-              <router-link class="nav-link" to="/map">🗺️ Resources Map</router-link>
-            </li>
-            <li class="nav-item" v-if="isAuthenticated">
-              <router-link class="nav-link" to="/accessibility-test">♿ Accessibility Test</router-link>
-            </li>
-            <li class="nav-item" v-if="isAuthenticated">
-              <router-link class="nav-link" to="/appointments">📅 Book Appointment</router-link>
-            </li>
+            <li class="nav-item" v-if="isAuthenticated"><router-link class="nav-link" to="/map">Resources Map</router-link></li>
+            <li class="nav-item" v-if="isAuthenticated"><router-link class="nav-link" to="/support-email">Support Email</router-link></li>
+            <li class="nav-item" v-if="isAuthenticated"><router-link class="nav-link" to="/data-tables">Data Tables</router-link></li>
+            <li class="nav-item" v-if="isAuthenticated"><router-link class="nav-link" to="/community">Community</router-link></li>
+            <li class="nav-item" v-if="isAuthenticated"><router-link class="nav-link" to="/export">Export Data</router-link></li>
             <li class="nav-item" v-if="isAuthenticated && isCounselor">
               <router-link class="nav-link" to="/admin">Counselor Panel</router-link>
             </li>
             <li class="nav-item" v-if="isAuthenticated && currentUser?.role === 'admin'">
-              <router-link class="nav-link" to="/admin-dashboard">🛡️ Admin Dashboard</router-link>
+              <router-link class="nav-link" to="/admin-dashboard">Admin Dashboard</router-link>
             </li>
-            <li class="nav-item" v-if="isAuthenticated && (isCounselor || currentUser?.role === 'admin')">
-              <router-link class="nav-link" to="/api-access">🔌 API Access</router-link>
-            </li>
-            <li class="nav-item" v-if="isAuthenticated && (isCounselor || currentUser?.role === 'admin')">
-              <router-link class="nav-link" to="/charts">📊 Interactive Charts</router-link>
-            </li>
-            <li class="nav-item" v-if="isAuthenticated && (isCounselor || currentUser?.role === 'admin')">
-              <router-link class="nav-link" to="/firebase-test">🔥 Firebase Test</router-link>
-            </li>
-            <li class="nav-item" v-if="isAuthenticated && currentUser?.role === 'admin'">
-              <router-link class="nav-link" to="/email-compose">📧 Compose Email</router-link>
-            </li>
+            
           </ul>
           <ul v-if="!isAuthPage" class="navbar-nav">
             <li class="nav-item" v-if="!isAuthenticated">
@@ -266,24 +233,34 @@ export default {
 .navbar-brand {
   font-weight: 600;
   font-size: 1.25rem;
-  color: #667eea !important;
+  color: white !important;
 }
 
 .brand-icon {
   margin-right: 0.5rem;
   font-size: 1.5rem;
-  color: #667eea;
+  color: white;
 }
 
 .navbar-nav .nav-link {
   font-weight: 500;
   transition: all 0.3s ease;
-  color: #6c757d !important;
+  color: rgba(255, 255, 255, 0.8) !important;
+  text-decoration: none !important;
 }
 
 .navbar-nav .nav-link:hover {
   transform: translateY(-1px);
-  color: #667eea !important;
+  color: white !important;
+  text-decoration: none !important;
+}
+
+.navbar-nav .nav-link:focus {
+  text-decoration: none !important;
+}
+
+.navbar-nav .nav-link:active {
+  text-decoration: none !important;
 }
 
 .navbar-toggler {

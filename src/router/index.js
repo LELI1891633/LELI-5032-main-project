@@ -8,19 +8,14 @@ import Community from '../views/Reviews.vue'
 import Forbidden from '../views/Forbidden.vue'
 import ResetPassword from '../views/ResetPassword.vue'
 import DataTablesDemo from '../views/DataTablesDemo.vue'
-import MentalHealthTracking from '../views/MentalHealthTracking.vue'
 import DashboardStats from '../components/DashboardStats.vue'
-import CloudFunctionsTest from '../views/CloudFunctionsTest.vue'
 import ExportPage from '../views/ExportPage.vue'
 import MapView from '../views/MapView.vue'
-import AccessibilityTest from '../views/AccessibilityTest.vue'
 import AppointmentPage from '../views/AppointmentPage.vue'
 import AdminPage from '../views/AdminPage.vue'
 import AdminDashboard from '../views/AdminDashboard.vue'
-import APIAccessPage from '../views/APIAccessPage.vue'
-import InteractiveChartsPage from '../views/InteractiveChartsPage.vue'
-import FirebaseTest from '../views/FirebaseTest.vue'
-import EmailSendingPage from '../views/EmailSendingPage.vue'
+// Removed unused testing pages
+import SupportEmailPage from '../views/SupportEmailPage.vue'
 
 const routes = [
   {
@@ -71,24 +66,14 @@ const routes = [
     component: DataTablesDemo,
     meta: { requiresAuth: true }
   },
-  {
-    path: '/mental-health',
-    name: 'MentalHealthTracking',
-    component: MentalHealthTracking,
-    meta: { requiresAuth: true }
-  },
+  
   {
     path: '/dashboard-stats',
     name: 'DashboardStats',
     component: DashboardStats,
-    meta: { requiresAuth: true }
+    meta: { requiresAuth: true, requiresRole: 'admin' }
   },
-  {
-    path: '/cloud-functions-test',
-    name: 'CloudFunctionsTest',
-    component: CloudFunctionsTest,
-    meta: { requiresAuth: true }
-  },
+  
   {
     path: '/export',
     name: 'ExportPage',
@@ -99,12 +84,6 @@ const routes = [
     path: '/map',
     name: 'MapView',
     component: MapView,
-    meta: { requiresAuth: true }
-  },
-  {
-    path: '/accessibility-test',
-    name: 'AccessibilityTest',
-    component: AccessibilityTest,
     meta: { requiresAuth: true }
   },
   {
@@ -120,28 +99,10 @@ const routes = [
     meta: { requiresAuth: true, requiresRole: 'admin' }
   },
   {
-    path: '/api-access',
-    name: 'APIAccess',
-    component: APIAccessPage,
-    meta: { public: true }
-  },
-  {
-    path: '/charts',
-    name: 'InteractiveCharts',
-    component: InteractiveChartsPage,
-    meta: { public: true }
-  },
-  {
-    path: '/firebase-test',
-    name: 'FirebaseTest',
-    component: FirebaseTest,
-    meta: { public: true }
-  },
-  {
-    path: '/email-compose',
-    name: 'EmailSending',
-    component: EmailSendingPage,
-    meta: { requiresAuth: true, requiresRole: 'admin' }
+    path: '/support-email',
+    name: 'SupportEmail',
+    component: SupportEmailPage,
+    meta: { requiresAuth: true }
   },
   {
     path: '/403',

@@ -1,10 +1,9 @@
 <template>
   <div class="mapbox-container">
-    <!-- Map Controls -->
+    <!-- Top Controls: Search + Category Filter -->
     <div class="map-controls">
-      <div class="row">
+      <div class="row g-2 align-items-center">
         <div class="col-md-8">
-          <!-- Search Bar -->
           <div class="search-container">
             <div class="input-group">
               <input 
@@ -12,7 +11,7 @@
                 class="form-control" 
                 placeholder="Search mental health resources..."
                 v-model="searchQuery"
-                @input="handleSearch"
+                @keyup.enter="handleSearch"
               >
               <button class="btn btn-primary" @click="handleSearch">
                 <i class="fas fa-search"></i>
@@ -21,7 +20,6 @@
           </div>
         </div>
         <div class="col-md-4">
-          <!-- Category Filter -->
           <select class="form-select" v-model="selectedCategory" @change="filterByCategory">
             <option value="all">All Categories</option>
             <option v-for="category in categories" :key="category.id" :value="category.id">
@@ -33,7 +31,7 @@
     </div>
 
     <!-- Map and Results -->
-    <div class="row">
+    <div class="row h-100">
       <!-- Search Results -->
       <div class="col-md-4">
         <div class="results-panel">
@@ -92,10 +90,6 @@
                     <i class="fas fa-route me-1"></i>
                     Get Directions
                   </button>
-                  <button class="btn btn-sm btn-outline-success" @click.stop="callResource(resource)">
-                    <i class="fas fa-phone me-1"></i>
-                    Call
-                  </button>
                 </div>
               </div>
             </div>
@@ -126,122 +120,6 @@
         </div>
       </div>
     </div>
-
-    <!-- Resource Detail Modal -->
-    <div v-if="selectedResource" class="modal fade show d-block" tabindex="-1">
-      <div class="modal-dialog modal-lg">
-        <div class="modal-content">
-          <div class="modal-header">
-            <h5 class="modal-title">
-              <i :class="getCategoryIcon(selectedResource.category)" class="me-2"></i>
-              {{ selectedResource.name }}
-            </h5>
-            <button type="button" class="btn-close" @click="closeResourceDetails"></button>
-          </div>
-          <div class="modal-body">
-            <div class="row">
-              <div class="col-md-8">
-                <div class="resource-info">
-                  <p><strong>Description:</strong> {{ selectedResource.description }}</p>
-                  <p><strong>Address:</strong> {{ selectedResource.address }}</p>
-                  <p><strong>Phone:</strong> 
-                    <a :href="`tel:${selectedResource.phone}`" class="text-decoration-none">
-                      {{ selectedResource.phone }}
-                    </a>
-                  </p>
-                  <p><strong>Email:</strong> 
-                    <a :href="`mailto:${selectedResource.email}`" class="text-decoration-none">
-                      {{ selectedResource.email }}
-                    </a>
-                  </p>
-                  <p><strong>Website:</strong> 
-                    <a :href="selectedResource.website" target="_blank" class="text-decoration-none">
-                      {{ selectedResource.website }}
-                    </a>
-                  </p>
-                  <p><strong>Hours:</strong> {{ selectedResource.hours }}</p>
-                  
-                  <div class="services-section">
-                    <h6>Services Offered:</h6>
-                    <div class="services-list">
-                      <span 
-                        v-for="service in selectedResource.services" 
-                        :key="service"
-                        class="badge bg-primary me-2 mb-2"
-                      >
-                        {{ service }}
-                      </span>
-                    </div>
-                  </div>
-                  
-                  <div class="languages-section">
-                    <h6>Languages:</h6>
-                    <div class="languages-list">
-                      <span 
-                        v-for="language in selectedResource.languages" 
-                        :key="language"
-                        class="badge bg-success me-2 mb-2"
-                      >
-                        {{ language }}
-                      </span>
-                    </div>
-                  </div>
-                  
-                  <div class="insurance-section">
-                    <h6>Insurance Accepted:</h6>
-                    <div class="insurance-list">
-                      <span 
-                        v-for="insurance in selectedResource.insurance" 
-                        :key="insurance"
-                        class="badge bg-info me-2 mb-2"
-                      >
-                        {{ insurance }}
-                      </span>
-                    </div>
-                  </div>
-                </div>
-              </div>
-              <div class="col-md-4">
-                <div class="resource-actions">
-                  <button class="btn btn-primary w-100 mb-3" @click="getDirections(selectedResource)">
-                    <i class="fas fa-route me-2"></i>
-                    Get Directions
-                  </button>
-                  <button class="btn btn-success w-100 mb-3" @click="callResource(selectedResource)">
-                    <i class="fas fa-phone me-2"></i>
-                    Call Now
-                  </button>
-                  <button class="btn btn-info w-100 mb-3" @click="visitWebsite(selectedResource)">
-                    <i class="fas fa-external-link-alt me-2"></i>
-                    Visit Website
-                  </button>
-                  <button class="btn btn-warning w-100 mb-3" @click="shareResource(selectedResource)">
-                    <i class="fas fa-share me-2"></i>
-                    Share
-                  </button>
-                </div>
-                
-                <div class="rating-section">
-                  <h6>Rating</h6>
-                  <div class="rating-display">
-                    <div class="stars">
-                      <i 
-                        v-for="star in 5" 
-                        :key="star"
-                        class="fas fa-star"
-                        :class="star <= selectedResource.rating ? 'text-warning' : 'text-muted'"
-                      ></i>
-                    </div>
-                    <span class="rating-text">{{ selectedResource.rating }}/5</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-    <div v-if="selectedResource" class="modal-backdrop fade show"></div>
   </div>
 </template>
 
@@ -259,12 +137,12 @@ export default {
     const map = ref(null)
     const markers = ref([])
     const userLocation = ref(null)
-    const searchQuery = ref('')
-    const selectedCategory = ref('all')
     const selectedResource = ref(null)
     const showEmergencyOnly = ref(false)
     const resources = ref(MentalHealthResourcesService.getAllResources())
     const categories = ref(MentalHealthResourcesService.getCategories())
+    const searchQuery = ref('')
+    const selectedCategory = ref('all')
     const geocoder = ref(null)
     const routeSource = ref(null)
 
@@ -284,11 +162,11 @@ export default {
 
       // Filter by search query
       if (searchQuery.value.trim()) {
-        const query = searchQuery.value.toLowerCase()
-        filtered = filtered.filter(resource => 
-          resource.name.toLowerCase().includes(query) ||
-          resource.services.some(service => service.toLowerCase().includes(query)) ||
-          resource.description.toLowerCase().includes(query)
+        const q = searchQuery.value.toLowerCase().trim()
+        filtered = filtered.filter(r =>
+          r.name.toLowerCase().includes(q) ||
+          r.description.toLowerCase().includes(q) ||
+          (r.services && r.services.some(s => s.toLowerCase().includes(q)))
         )
       }
 
@@ -318,7 +196,7 @@ export default {
         // Add navigation controls
         map.value.addControl(new mapboxgl.NavigationControl(), 'top-right')
 
-        // Add geocoder for search functionality
+        // Add geocoder for place search (map-side)
         geocoder.value = new MapboxGeocoder({
           accessToken: mapboxgl.accessToken,
           mapboxgl: mapboxgl,
@@ -431,36 +309,6 @@ export default {
       `
     }
 
-    // Search functionality
-    const handleSearch = () => {
-      if (searchQuery.value.trim()) {
-        // Use Mapbox Geocoding API for place search
-        const query = searchQuery.value.trim()
-        
-        fetch(`https://api.mapbox.com/geocoding/v5/mapbox.places/${encodeURIComponent(query)}.json?access_token=${mapboxgl.accessToken}&types=poi,place&limit=10`)
-          .then(response => response.json())
-          .then(data => {
-            console.log('Search results:', data.features)
-            // Handle search results - you can add markers for found places
-            if (data.features.length > 0) {
-              const firstResult = data.features[0]
-              map.value.flyTo({
-                center: firstResult.center,
-                zoom: 15
-              })
-            }
-          })
-          .catch(error => {
-            console.error('Search error:', error)
-          })
-      }
-    }
-
-    // Filter by category
-    const filterByCategory = () => {
-      addResourceMarkers()
-    }
-
     // Select resource
     const selectResource = (resource) => {
       selectedResource.value = resource
@@ -470,9 +318,23 @@ export default {
       })
     }
 
-    // Close resource details
-    const closeResourceDetails = () => {
-      selectedResource.value = null
+    // Handle top search bar
+    const handleSearch = () => {
+      // No external call needed; computed will react on searchQuery
+      // Optionally fly to first match
+      const first = filteredResources.value[0]
+      if (first) {
+        selectResource(first)
+      }
+    }
+
+    // Handle category change
+    const filterByCategory = () => {
+      addResourceMarkers()
+      const first = filteredResources.value[0]
+      if (first) {
+        selectResource(first)
+      }
     }
 
     // Get directions using Mapbox Directions API
@@ -587,31 +449,6 @@ export default {
       return icons[category] || 'fas fa-map-marker-alt'
     }
 
-    // Call resource
-    const callResource = (resource) => {
-      window.open(`tel:${resource.phone}`)
-    }
-
-    // Visit website
-    const visitWebsite = (resource) => {
-      window.open(resource.website, '_blank')
-    }
-
-    // Share resource
-    const shareResource = (resource) => {
-      if (navigator.share) {
-        navigator.share({
-          title: resource.name,
-          text: resource.description,
-          url: window.location.href
-        })
-      } else {
-        // Fallback to copying to clipboard
-        navigator.clipboard.writeText(`${resource.name} - ${resource.description}`)
-        alert('Resource information copied to clipboard!')
-      }
-    }
-
     // Watch for changes
     watch(showEmergencyOnly, addResourceMarkers)
     watch(selectedCategory, addResourceMarkers)
@@ -631,25 +468,21 @@ export default {
       map,
       markers,
       userLocation,
-      searchQuery,
-      selectedCategory,
       selectedResource,
       showEmergencyOnly,
       resources,
       categories,
+      searchQuery,
+      selectedCategory,
       filteredResources,
+      selectResource,
       handleSearch,
       filterByCategory,
-      selectResource,
-      closeResourceDetails,
       getDirections,
       clearRoute,
       centerOnUserLocation,
       toggleEmergencyOnly,
-      getCategoryIcon,
-      callResource,
-      visitWebsite,
-      shareResource
+      getCategoryIcon
     }
   }
 }
@@ -663,17 +496,13 @@ export default {
 
 .map-controls {
   background: white;
-  padding: 20px;
+  padding: 12px 16px;
   border-bottom: 1px solid #dee2e6;
-  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
-}
-
-.search-container {
-  margin-bottom: 15px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.05);
 }
 
 .results-panel {
-  height: calc(100vh - 200px);
+  height: 100vh;
   background: white;
   border-right: 1px solid #dee2e6;
   overflow-y: auto;
@@ -750,9 +579,7 @@ export default {
 }
 
 .map-wrapper {
-  height: calc(100vh - 450px);
-  min-height: 300px;
-  max-height: 500px;
+  height: 100vh;
   position: relative;
 }
 
@@ -791,46 +618,6 @@ export default {
 
 .popup-actions {
   margin-top: 10px;
-}
-
-.resource-info {
-  margin-bottom: 20px;
-}
-
-.services-section,
-.languages-section,
-.insurance-section {
-  margin-top: 20px;
-}
-
-.services-list,
-.languages-list,
-.insurance-list {
-  margin-top: 10px;
-}
-
-.rating-section {
-  margin-top: 20px;
-}
-
-.rating-display {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.stars {
-  display: flex;
-  gap: 2px;
-}
-
-.rating-text {
-  font-weight: 600;
-  color: #6c757d;
-}
-
-.resource-actions {
-  margin-bottom: 20px;
 }
 
 /* Responsive design */

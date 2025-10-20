@@ -69,7 +69,7 @@ class MentalHealthResourcesService {
         type: "Crisis Support",
         category: "crisis",
         address: "321 Crisis Lane, Emergency District",
-        coordinates: [144.9631, -37.8136], // Melbourne CBD
+        coordinates: [144.9545, -37.8180], // Southbank
         phone: "(555) 911-HELP",
         email: "crisis@hotline.org",
         website: "https://crisishotline.org",
@@ -107,7 +107,7 @@ class MentalHealthResourcesService {
         type: "Support Group",
         category: "support",
         address: "987 Support Street, Community Center",
-        coordinates: [144.9631, -37.8136], // Melbourne CBD
+        coordinates: [144.9680, -37.8102], // East Melbourne
         phone: "(555) 456-7890",
         email: "anxiety@supportgroups.org",
         website: "https://supportgroups.org/anxiety",
@@ -125,7 +125,7 @@ class MentalHealthResourcesService {
         type: "Support Group",
         category: "support",
         address: "147 Recovery Road, Wellness Center",
-        coordinates: [144.9742, -37.8206], // South Melbourne
+        coordinates: [144.9820, -37.8250], // Albert Park
         phone: "(555) 567-8901",
         email: "depression@recovery.org",
         website: "https://recovery.org/depression",
@@ -145,7 +145,7 @@ class MentalHealthResourcesService {
         type: "Online Platform",
         category: "online",
         address: "Virtual - Online Service",
-        coordinates: [144.9631, -37.8136], // Melbourne CBD
+        coordinates: [144.9500, -37.8080], // North Melbourne
         phone: "(555) 678-9012",
         email: "support@digitalmentalhealth.org",
         website: "https://digitalmentalhealth.org",
@@ -165,7 +165,7 @@ class MentalHealthResourcesService {
         type: "Wellness Center",
         category: "wellness",
         address: "258 Wellness Way, Peace District",
-        coordinates: [144.9742, -37.8206], // South Melbourne
+        coordinates: [144.9850, -37.8150], // Richmond
         phone: "(555) 789-0123",
         email: "wellness@mindfulness.org",
         website: "https://mindfulness.org",
@@ -183,7 +183,7 @@ class MentalHealthResourcesService {
         type: "Creative Therapy",
         category: "wellness",
         address: "369 Creative Lane, Arts District",
-        coordinates: [144.9631, -37.8136], // Melbourne CBD
+        coordinates: [144.9720, -37.8050], // Fitzroy
         phone: "(555) 890-1234",
         email: "art@therapy.org",
         website: "https://arttherapy.org",

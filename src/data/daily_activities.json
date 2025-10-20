@@ -1,0 +1,5 @@
+[
+  {"id":1,"date":"2025-09-21","activity":"Morning Exercise","category":"Exercise","duration":45,"with_friends":false,"mood_impact":8,"notes":"Very positive impact. Good for physical health"},
+  {"id":2,"date":"2025-09-22","activity":"Study Session","category":"Study","duration":90,"with_friends":true,"mood_impact":6,"notes":"Enjoyed with friends"}
+]
+

@@ -85,15 +85,25 @@
 
       <!-- Tab Content -->
       <div class="tab-content">
-        <!-- Bulk Email Tab -->
+        <!-- Bulk Email Tab - Removed -->
         <div v-if="activeTab === 'bulk-email'" class="tab-pane active">
           <div class="row">
             <div class="col-12">
-              <BulkEmailComponent 
-                @email-sent="onEmailSent"
-                @email-scheduled="onEmailScheduled"
-                @form-reset="onFormReset"
-              />
+              <div class="card">
+                <div class="card-body text-center">
+                  <h5 class="card-title">
+                    <i class="fas fa-envelope me-2"></i>
+                    Bulk Email Feature Removed
+                  </h5>
+                  <p class="card-text">
+                    The bulk email feature has been removed. Users can now send individual support emails through the Support Email page.
+                  </p>
+                  <router-link to="/support-email" class="btn btn-primary">
+                    <i class="fas fa-paper-plane me-2"></i>
+                    Go to Support Email
+                  </router-link>
+                </div>
+              </div>
             </div>
           </div>
         </div>
@@ -290,7 +300,6 @@
 
 <script>
 import { ref, onMounted } from 'vue'
-import BulkEmailComponent from '@/components/BulkEmailComponent.vue'
 import EmailHistoryComponent from '@/components/EmailHistoryComponent.vue'
 import UserManagementComponent from '@/components/UserManagementComponent.vue'
 import UserManagementService from '@/services/userManagementService'
@@ -298,7 +307,6 @@ import UserManagementService from '@/services/userManagementService'
 export default {
   name: 'AdminPage',
   components: {
-    BulkEmailComponent,
     EmailHistoryComponent,
     UserManagementComponent
   },
@@ -336,22 +344,6 @@ export default {
 
     const setActiveTab = (tab) => {
       activeTab.value = tab
-    }
-
-    const onEmailSent = (emailData) => {
-      console.log('Email sent:', emailData)
-      // Update statistics
-      emailStatistics.value.total++
-      emailStatistics.value.success++
-    }
-
-    const onEmailScheduled = (emailData) => {
-      console.log('Email scheduled:', emailData)
-      // Handle scheduled email
-    }
-
-    const onFormReset = () => {
-      console.log('Form reset')
     }
 
     const onEmailResend = (email) => {
@@ -408,9 +400,6 @@ export default {
       systemSettings,
       systemInfo,
       setActiveTab,
-      onEmailSent,
-      onEmailScheduled,
-      onFormReset,
       onEmailResend,
       onEmailDelete,
       onUserUpdated,

@@ -1,41 +1,41 @@
 <template>
-  <div class="email-sending-page">
+  <div class="support-email-page">
     <div class="container-fluid">
       <!-- Page Header -->
       <div class="row mb-4">
         <div class="col-12">
           <div class="page-header">
             <h1 class="page-title">
-              <i class="fas fa-envelope-open-text me-2"></i>
-              Email Center
+              <i class="fas fa-heart me-2"></i>
+              Mental Health Support Center
             </h1>
             <p class="page-subtitle">
-              Compose and send personalized emails with attachments
+              Send support emails, share mental health resources, and care for those around you
             </p>
           </div>
         </div>
       </div>
 
-      <!-- Email Composition Component -->
-      <EmailComposition />
+      <!-- Support Email Composer Component -->
+      <SupportEmailComposer />
     </div>
   </div>
 </template>
 
 <script>
 import { defineComponent } from 'vue'
-import EmailComposition from '@/components/EmailComposition.vue'
+import SupportEmailComposer from '@/components/SupportEmailComposer.vue'
 
 export default defineComponent({
-  name: 'EmailSendingPage',
+  name: 'SupportEmailPage',
   components: {
-    EmailComposition
+    SupportEmailComposer
   }
 })
 </script>
 
 <style scoped>
-.email-sending-page {
+.support-email-page {
   min-height: 100vh;
   background: #f8f9fa;
 }

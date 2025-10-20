@@ -1,0 +1,5 @@
+[
+  {"id":1,"name":"Crisis Text Line","type":"Hotline","category":"Crisis","contact":"1-800-555-1234","availability":"24/7","rating":5,"description":"Immediate support for mental health crises"},
+  {"id":2,"name":"Student Wellness Center","type":"School","category":"Professional","contact":"counseling@school.edu","availability":"Business hours","rating":4,"description":"Professional mental health services"}
+]
+

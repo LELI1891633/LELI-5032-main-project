@@ -8,26 +8,10 @@
           Admin Panel
         </div>
         <div class="admin-nav-links">
-          <router-link to="/admin-dashboard" class="admin-nav-link active">
+          <span class="admin-nav-link active">
             <i class="fas fa-tachometer-alt me-1"></i>
             Dashboard
-          </router-link>
-          <router-link to="/admin-users" class="admin-nav-link">
-            <i class="fas fa-users me-1"></i>
-            Users
-          </router-link>
-          <router-link to="/admin-sessions" class="admin-nav-link">
-            <i class="fas fa-calendar-check me-1"></i>
-            Sessions
-          </router-link>
-          <router-link to="/admin-reports" class="admin-nav-link">
-            <i class="fas fa-chart-bar me-1"></i>
-            Reports
-          </router-link>
-          <router-link to="/admin-settings" class="admin-nav-link">
-            <i class="fas fa-cog me-1"></i>
-            Settings
-          </router-link>
+          </span>
         </div>
         <div class="admin-nav-user">
           <span class="admin-user-name">{{ currentUser?.name }}</span>
@@ -114,6 +98,9 @@
                 <button class="btn btn-info mb-2" @click="viewReports">
                   <i class="fas fa-chart-bar me-2"></i>View Reports
                 </button>
+                <router-link class="btn btn-outline-primary mb-2" to="/dashboard-stats">
+                  <i class="fas fa-cloud me-2"></i>Cloud Functions Stats
+                </router-link>
                 <button class="btn btn-warning mb-2" @click="systemSettings">
                   <i class="fas fa-cog me-2"></i>System Settings
                 </button>
@@ -265,6 +252,7 @@ export default {
       console.log('Export data')
       // Start export process
     }
+
 
     return {
       currentUser,

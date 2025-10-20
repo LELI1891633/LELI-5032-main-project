@@ -1,0 +1,5 @@
+[
+  {"id":1,"date":"2025-10-02","title":"Stress Management Workshop","type":"Workshop","location":"Student Center","cost":0,"duration":120,"capacity":30,"description":"Interactive session with hands-on activities"},
+  {"id":2,"date":"2025-10-05","title":"Mindfulness Meditation Session","type":"Seminar","location":"Online","cost":0,"duration":60,"capacity":50,"description":"Educational presentation with Q&A"}
+]
+
